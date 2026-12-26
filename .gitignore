@@ -1,0 +1,26 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.env
+# Virtual environments
+.venv
+
+# Request logs (may contain user questions)
+rag/logs/
+
+# pytest
+.pytest_cache/
+rag/raw/
+
+# Terraform: state can contain secrets (DB password, API key) - never commit it
+infra/.terraform/
+infra/*.tfstate
+infra/*.tfstate.*
+infra/*.tfplan
+infra/crash.log
+
+infra/terraform.tfvars
