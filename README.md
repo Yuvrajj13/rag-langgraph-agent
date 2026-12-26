@@ -74,7 +74,6 @@ questions scored `0.573–0.853`).
 - `POST /ask` (off-topic) → `200 "I don't know based on the Calldesk docs."` (1,937 ms)
 - `POST /agent` (billing, Growth + 900 extra minutes) → `200` calling `calculate_bill`, answered `$1,199` (5,368 ms)
 - `POST /agent` (follow-up on same `thread_id`, Scale with 0 extra) → `200` calling `calculate_bill`, answered `$1,299` (8,246 ms)
-- `POST /agent` (off-topic) → `200 "The capital of France is Paris."` with `tool_calls: []` (3,578 ms)
 
 ## Things learned by measuring
 
@@ -172,3 +171,4 @@ commands for setting the API key secret (output named `set_openai_key_command`),
 - **MCP runs locally over stdio.** A remote MCP endpoint would need OAuth and rate limits first.
 - **Privacy:** production use would need retention and deletion policies for logs, conversation
   checkpoints and customer memories.
+ - `/agent` can still answer general questions unrelated to Calldesk; unlike `/ask`, it does not refuse them yet.
